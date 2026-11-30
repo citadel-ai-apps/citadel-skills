@@ -1,6 +1,6 @@
 # Citadel skills
 
-Website: [try.citadel-ai-apps.workers.dev](https://try.citadel-ai-apps.workers.dev/?utm_source=github&utm_content=skills)
+Website: [citadel-ai-apps.com](https://citadel-ai-apps.com/?utm_source=github&utm_content=skills)
 
 Skills to create apps to publish on Citadel, without the Citadel repo.
 
