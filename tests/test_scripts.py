@@ -204,5 +204,14 @@ class Structure(unittest.TestCase):
         self.assertLess(ask, text.index("Step 4 of 7"))
         self.assertIn("`citadel-install`", text[ask:])
 
+    def test_plugin_versions_match(self):
+        # Claude Code and Codex see an update only when the version changes: bump both together.
+        versions = {f: json.load(open(os.path.join(self.ROOT, f, "plugin.json")))["version"]
+                    for f in (".claude-plugin", ".codex-plugin")}
+        self.assertEqual(len(set(versions.values())), 1, f"plugin versions differ: {versions}")
+        self.assertRegex(next(iter(versions.values())), r"^\d+\.\d+\.\d+$")
+        market = json.load(open(os.path.join(self.ROOT, ".claude-plugin", "marketplace.json")))
+        self.assertNotIn("version", market["plugins"][0], "keep the version only in plugin.json")
+
 if __name__ == "__main__":
     unittest.main()

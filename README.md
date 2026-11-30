@@ -45,15 +45,19 @@ Apps created with earlier, Italian versions of the skills have `scheda.md` inste
   /plugin marketplace add citadel-ai-apps/citadel-skills
   /plugin install citadel-skills@citadel-skills
   ```
-  To get updates: `/plugin marketplace update citadel-skills`. Then start from `/citadel`.
+  To get updates on their own: `/plugin` → Marketplaces → `citadel-skills` → turn on auto-update (it is off by default for marketplaces outside Anthropic's). By hand: `/plugin marketplace update citadel-skills`, then `/reload-plugins`. Then start from `/citadel`.
 - **Codex, as a plugin** (same access to the repo):
   ```sh
   codex plugin marketplace add citadel-ai-apps/citadel-skills
   codex plugin add citadel-skills@citadel-skills
   ```
-  To get updates: `codex plugin marketplace upgrade`. On Windows, type them in PowerShell.
+  To get updates: `codex plugin marketplace upgrade`, then open a new session. On Windows, type them in PowerShell.
 - **Claude Code, by hand**: link each folder in `skills/` into `~/.claude/skills/`, or into `.claude/skills/` of the project you work in.
 - **claude.ai**: zip the skill folder and upload it from Settings → Capabilities → Skills. Only `citadel-interview` works there.
+
+## Releases
+
+Claude Code and Codex offer an update only when the plugin version changes. For every release, raise `version` in both `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json` (same value, semver: patch for fixes, minor for new skills or steps). Pushing without raising it reaches no one. Do not put a version in `marketplace.json`.
 
 ## Tests
 
