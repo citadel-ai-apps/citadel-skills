@@ -1,6 +1,6 @@
 {
   "name": "citadel-skills",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Skills to create, publish and change PocketBase apps on Citadel: connect, interview, build, publish. They talk in the user's language.",
   "author": {
     "name": "Marco Manfrini"
@@ -13,7 +13,7 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Citadel",
-    "shortDescription": "Create and publish apps on Citadel",
+    "shortDescription": "Build and publish Citadel apps",
     "longDescription": "Connects the computer to Citadel, finds out with an interview what an app must do, builds it as a PocketBase package, publishes it and changes it. It talks in the user's language.",
     "developerName": "Marco Manfrini",
     "category": "Productivity",
@@ -25,6 +25,8 @@
       "Connect me to Citadel",
       "I want to create a new app on Citadel",
       "Republish my app on Citadel"
-    ]
+    ],
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon.svg"
   }
 }

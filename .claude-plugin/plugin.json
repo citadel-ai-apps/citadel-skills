@@ -1,6 +1,6 @@
 {
   "name": "citadel-skills",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Skills to create, publish and change PocketBase apps on Citadel: connect, interview, build, publish. They talk in the user's language.",
   "author": {
     "name": "Marco Manfrini"

@@ -213,5 +213,21 @@ class Structure(unittest.TestCase):
         market = json.load(open(os.path.join(self.ROOT, ".claude-plugin", "marketplace.json")))
         self.assertNotIn("version", market["plugins"][0], "keep the version only in plugin.json")
 
+    def test_codex_listing(self):
+        # Codex listing rules: short texts, at most three prompts, square icons that exist.
+        manifest = json.load(open(os.path.join(self.ROOT, ".codex-plugin", "plugin.json")))
+        ui = manifest["interface"]
+        for key in ("displayName", "shortDescription", "longDescription", "developerName", "category", "capabilities", "composerIcon", "logo"):
+            self.assertIn(key, ui, f"interface.{key} missing")
+        self.assertLessEqual(len(ui["displayName"]), 30)
+        self.assertLessEqual(len(ui["shortDescription"]), 30)
+        self.assertLessEqual(len(ui["defaultPrompt"]), 3)
+        self.assertTrue(all(len(p) <= 128 for p in ui["defaultPrompt"]))
+        for key in ("composerIcon", "logo"):
+            self.assertTrue(ui[key].startswith("./"))
+            icon = os.path.join(self.ROOT, ui[key])
+            box = re.search(r'viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"', open(icon).read())
+            self.assertEqual(box.group(1), box.group(2), f"{ui[key]} must be square")
+
 if __name__ == "__main__":
     unittest.main()
